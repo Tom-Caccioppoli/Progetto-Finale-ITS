@@ -1,0 +1,131 @@
+
+html, body { margin: 10; padding: 0; font-family: sans-serif; }
+.container { padding: 20px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ddd; padding: 8px; }
+th { background-color: #a5d6a7!important; }
+#container { display: flex; height: 100vh; }
+#map { flex: 3; height: 100%; }
+.stat { margin-bottom: 10px; }
+
+/* Added from index.html */
+html, body { margin: 0; padding: 0; height: 100%; font-family: sans-serif;background-color:#a5d6a7; }
+        #container { display: flex; height: 100%; }
+        #map { flex: 3; height: 100%; }
+        #sidebar {
+            flex: 1;
+            background: #ffffff;
+            padding: 20px;
+            box-shadow: -2px 0 5px rgba(7, 10, 201, 0.1);
+            overflow-y: auto;
+        }
+        #sidebar h2 { margin-top: 0; }
+        #selector {
+            margin-bottom: 30px;
+        }
+        .stat { margin-bottom: 10px; }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+          }
+          
+          .header-section h1 {
+            margin: 0;
+          }
+          
+          #co2Chart {
+            max-width: 400px;
+            max-height: 200px;
+          }
+          #route-calculator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ffffff;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            width: 250px;
+            font-size: 14px;
+          }
+          
+          .route-calculator input[type="text"] {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: box-shadow 0.2s ease, transform 0.2s ease; 
+          }
+          
+          .route-calculator button {
+            width: 100%;
+            margin-top: -5%;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+          }
+          
+          .route-calculator button:hover {
+            background-color: #45a049;
+          }
+          
+          
+          .route-calculator button {
+            background-color: #4CAF50; /* colore bottone */
+            color: rgb(8, 7, 7);
+            border: none;
+            padding: 8% 16%;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.3s ease; background-color 0.3s ease; /* Transizione per ingrandire dolcemente */
+            width: auto;  /* Imposta una larghezza fissa per il pulsante */
+            font-size: 14px; /* Mantieni una dimensione di testo armonica */
+            margin-left: 100px;
+}
+          }
+          
+          .route-calculator button:hover {
+            background-color: #45a049; /* effetto hover bottone */
+            transform: scale(1.1);  /* Ingrandisce il pulsante del 10% */
+          }
+
+          /* Stile personalizzato per il pulsante Vai alla Cronologia */
+.history-button {
+  background-color: #4CAF50; /* Colore di sfondo */
+  color: white; /* Colore del testo */
+  padding: 12px 24px; /* Aumenta il padding per un pulsante più grande */
+  font-size: 18px; /* Dimensione del testo */
+  border-radius: 8px; /* Bordo arrotondato */
+  border: none; /* Rimuove il bordo di default */
+  cursor: pointer; /* Cambia il cursore quando passa sopra */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombra leggera */
+  transition: all 0.3s ease; /* Transizione fluida */
+}
+
+.history-button:hover {
+  background-color: #5bc961; /* Colore di sfondo al passaggio del mouse */
+  transform: scale(3.05); /* Leggera ingrandimento al passaggio del mouse */
+}
+
+             
+#co2Chart {
+  width: 90%;
+  max-width: 1200px;
+  height: 500px;
+  display: block;
+  margin: 0 auto;
+}
+
+
+.header-section {
+  text-align: center;
+}
+            

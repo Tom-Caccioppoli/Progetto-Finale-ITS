@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"/>
+  <title>Storico Traffico</title>
+
+  <!-- Stile CSS principale -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css') }}">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    .header-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 30px 0;
+    }
+
+    #co2Chart {
+      max-width: 90%;
+      height: auto;
+    }
+
+    table {
+      width: 95%;
+      margin: auto;
+      border-collapse: collapse;
+      margin-bottom: 40px;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #000000;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .back-button {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header-section">
+    <h1>Storico del Traffico</h1>
+    <!-- CANVAS GRAFICO -->
+    <canvas id="co2Chart" width="3000" height="1500"></canvas>
+  </div>   
+
+  <!-- TABELLA -->
+  <table id="trafficHistoryTable">
+    <thead>
+      <tr>
+        <th>Data/Ora</th>
+        <th>Città</th>
+        <th>Velocità Media</th>
+        <th>Congestione</th>
+        <th>Incidenti</th>
+        <th>Lavori</th>
+        <th>CO₂ (kg)</th>
+      </tr>
+    </thead>
+    <tbody id="historyData"></tbody>
+  </table>
+
+  <!-- BOTTONE -->
+  <div class="back-button">
+    <a href="{{ url_for('index') }}">
+      <button>Torna alla Dashboard</button>
+    </a>
+  </div>
+
+  <!-- JavaScript: Caricato alla fine per assicurarsi che gli elementi siano pronti -->
+  <script src="{{ url_for('static', filename='scripts/database.js') }}"></script>
+</body>
+</html>

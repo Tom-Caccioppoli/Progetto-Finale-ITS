@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"/>
+  <title>Dashboard Traffico Città</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.23.0/maps/maps-web.min.js"></script>
+  <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.23.0/services/services-web.min.js"></script>
+  <link href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.23.0/maps/maps.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css') }}"/>
+
+  <style>
+    #sidebar {
+      background: linear-gradient(to bottom, #c4e165, #9bd579);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(9, 9, 9, 0.893);
+    }
+  </style>
+  
+
+  <style>
+    .fade-link {
+      transition: opacity 0.4s ease-in-out;
+      opacity: 1;
+      text-decoration: none;
+      color: #4fdd7a /* Cambia colore se vuoi */
+      font-weight: bold;
+    }
+    
+    .fade-link:hover {
+      opacity: 0.5; /* Effetto evanescente */
+    }
+    </style>
+   <style>
+    #route-calculator {
+      background: #e8f194;
+      border: 2px dashed #d8e186;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+  
+    #route-calculator h3 {
+      font-size: 18px;
+      color: #33691E;
+      border-bottom: 1px solid #cddc39;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+  
+    #route-calculator input[type="text"] {
+      padding: 8px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      width: 100%;
+      margin-bottom: 10px;
+      transition: box-shadow 0.2s ease;
+    }
+  
+    #route-calculator input[type="text"]:focus {
+      outline: none;
+      box-shadow: 0 0 5px 2px rgba(100, 181, 246, 0.6);
+    }
+  
+    #route-calculator button {
+      background: linear-gradient(135deg, #54c558, #cde074);
+      color: rgb(14, 167, 116);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      
+    }
+  
+    #route-calculator button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+  
+
+   
+
+  <style>
+  #route-calculator {
+    bottom: 20px;
+    margin-left: auto;
+    margin-right: 10px;
+    width: fit-content;
+    background-color: #16965f;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  </style>
+
+  <style>
+    
+    #routeForm {
+  bottom: 10px;
+  top: 5px;           /* 👉 Quasi attaccato al margine superiore */
+  right: 20px;
+  z-index: 1000;
+  background-color: #daed9b;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgb(10, 2, 2);
+}
+
+ </style>
+</head>
+
+
+<body>
+    
+ </div>
+    
+  </div>
+  <div id="container">
+    <div id="map"></div>
+    <div id="sidebar"><!-- Bottone Vai alla Cronologia -->
+      <div style="margin-bottom: 20px;">
+        <a href="/history" class="fade-link">
+          <button style="padding:10px 20px; font-size:16px;background-color: #3e8439;color: #c8ee98;border-radius:8px; border: none; cursor: pointer; box-shadow: 0 4px 6px rgba(10, 2, 2, 0.785); transition: all 0.3s ease; ;">📜 Vai alla Cronologia</button>
+        </a>
+      </div>
+
+      <div id="selector">
+        <div class="route-calculator">
+          <h3>Calcola Percorso</h3>
+          <label for="start">Via di partenza:</label><br>
+          <input type="text" id="start" placeholder="Es. Via Nazionale"><br><br>
+          <label for="end">Via di arrivo:</label><br>
+          <input type="text" id="end" placeholder="Es. Via del Corso"><br><br>
+          <button onclick="calculateRoute()">Calcola</button>
+        </div>
+        <label for="citySelect"><strong>Seleziona città:</strong></label>
+        <select id="citySelect">
+          <option value="Roma">Roma</option>
+          <option value="Milano">Milano</option>
+          <option value="Napoli">Napoli</option>
+          <option value="Torino">Torino</option>
+          <option value="Palermo">Palermo</option>
+          <option value="Bologna">Bologna</option>
+        </select>
+        <!-- BLOCCO FIXATO IN BASSO A DESTRA -->
+
+      </div>
+
+      <h2>Statistiche traffico</h2>
+      <div class="stat">🚘 Velocità media: <span id="currentSpeed">-</span> km/h</div>
+      <div class="stat">🛣️ Velocità ideale: <span id="freeFlowSpeed">-</span> km/h</div>
+      <div class="stat">📉 Congestione: <span id="congestionLevel">-</span></div>
+      <div class="stat">⚠️ Incidenti: <span id="incidentCount">-</span></div>
+      <div class="stat">🛠️ Lavori: <span id="roadworksCount">-</span></div>
+      <div class="stat">📆 Ultimo aggiornamento: <span id="lastUpdate">-</span></div>
+      <div class="stat">🌿 Emissioni CO₂: <span id="co2Estimate">-</span> kg</div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='scripts/main.js') }}"></script>
+</body>
+</html>
